@@ -1,23 +1,23 @@
-# Dictate user guide
+# Dictate user guide: voice typing and dictation on Windows
 
 Version 1.0.0
 
 - [Install](#install)
 - [Your first dictation](#your-first-dictation)
-- [Dictating](#dictating)
-- [Hands-free mode](#hands-free-mode)
-- [AI clean-up](#ai-clean-up)
-- [Command Mode](#command-mode)
+- [Dictating (voice to text)](#dictating-voice-to-text)
+- [Hands-free mode (continuous dictation)](#hands-free-mode-continuous-dictation)
+- [AI clean-up (local AI, offline)](#ai-clean-up-local-ai-offline)
+- [Command Mode (edit text by voice)](#command-mode-edit-text-by-voice)
 - [The pill](#the-pill)
 - [When no text box is selected](#when-no-text-box-is-selected)
 - [The tray icon](#the-tray-icon)
 - [Settings](#settings)
-- [Microphones](#microphones)
+- [Microphones and headsets](#microphones-and-headsets)
 - [Music and videos](#music-and-videos)
 - [Sleep, lock and closing the lid](#sleep-lock-and-closing-the-lid)
 - [Configuration](#configuration)
-- [Speech models](#speech-models)
-- [Troubleshooting](#troubleshooting)
+- [Speech models (speech recognition)](#speech-models-speech-recognition)
+- [Troubleshooting voice typing](#troubleshooting-voice-typing)
 - [Uninstall](#uninstall)
 
 ---
@@ -59,7 +59,7 @@ the desktop.
 
 <p align="center"><img src="images/welcome-type.png" width="520" alt="Welcome: watch it type"></p>
 
-## Dictating
+## Dictating (voice to text)
 
 1. Click where you want the text to go, in any app.
 2. **Hold Ctrl + Win** and speak.
@@ -74,7 +74,7 @@ the desktop.
 **Long dictations** are turned into text in parts while you talk, so even after a minute of speech
 the text appears soon after you stop.
 
-## Hands-free mode
+## Hands-free mode (continuous dictation)
 
 For longer dictation without holding keys:
 
@@ -86,7 +86,7 @@ For longer dictation without holding keys:
 You can also add a dedicated hands-free shortcut, such as Ctrl + Win + Space, in
 **Settings > Shortcuts > Change**.
 
-## AI clean-up
+## AI clean-up (local AI, offline)
 
 Every dictation is tidied by an AI model on your own PC before it's typed. It:
 
@@ -106,7 +106,7 @@ Gemma 4 E4B model. Both are installed by `install.bat`.
 - If Ollama isn't running, Dictate starts it. If the AI isn't available or takes too long,
   Dictate types your words without AI clean-up, so you never lose what you said.
 
-## Command Mode
+## Command Mode (edit text by voice)
 
 Change text you've already written by saying what you want.
 
@@ -188,7 +188,7 @@ your own words or names to hide.
 
 **System.** **Launch at startup** starts Dictate when you sign in to Windows.
 
-## Microphones
+## Microphones and headsets
 
 With **Automatic**, Dictate uses the microphone Windows is set to and checks again every time you
 start recording.
@@ -247,7 +247,7 @@ dictate.bat                                   run with a window that shows each 
 .venv\Scripts\python -m dictate --list-models show downloaded speech models and their sizes
 ```
 
-## Speech models
+## Speech models (speech recognition)
 
 Dictate uses one speech model by default, **NVIDIA Parakeet v3** (about 630 MB). It's fast on any
 laptop, adds punctuation, and understands English and 24 European languages.
@@ -260,7 +260,7 @@ Two other free models can be set with `model` in `config.toml`. They download on
 | Whisper base | `base` | about 145 MB | Very small PCs; quickest, more mistakes, all languages |
 | Whisper large-v3-turbo | `large-v3-turbo` | about 1.6 GB | Highest accuracy and all languages, including Hindi and other Indian languages. Fast with an NVIDIA graphics card. |
 
-## Troubleshooting
+## Troubleshooting voice typing
 
 **Nothing happens when I hold Ctrl + Win.**
 Check that the Dictate icon is in the tray (select **^**). If it isn't, open Dictate from the Start

@@ -2,10 +2,10 @@
   <img src="docs/images/logo.png" width="96" alt="Dictate logo">
 </p>
 
-<h1 align="center">Dictate</h1>
+<h1 align="center">Dictate: free offline voice typing for Windows</h1>
 
 <p align="center">
-  <b>Free, private voice typing for Windows.</b><br>
+  <b>AI dictation and speech to text that runs entirely on your PC.</b><br>
   Hold a shortcut, speak, let go. Your words appear wherever your cursor is.
 </p>
 
@@ -22,6 +22,11 @@
 
 ---
 
+Dictate is a free, open-source **voice typing app for Windows 10 and 11**. It turns your speech into
+text in any app, cleans it up with a local AI model, and works **offline**, with no account, no
+subscription and no API key. Use it for voice-to-text in Word, Outlook, Gmail, WhatsApp, Teams, Slack,
+your browser or any other text box.
+
 ## Why Dictate
 
 - **Works in any app.** Word, Outlook, WhatsApp, your browser, Notepad: if you can type there, you can dictate there.
@@ -30,7 +35,7 @@
 - **Private and offline.** Speech recognition and the AI both run on your own PC. Your voice and your text never leave it.
 - **Completely free.** No account, no subscription, no API key.
 
-## Features
+## Features of the voice typing app
 
 | | |
 | --- | --- |
@@ -90,7 +95,7 @@ When it's done, Dictate starts and a short welcome shows you how it works, using
   <img src="docs/images/welcome-finish.png" width="32%" alt="You're all set">
 </p>
 
-## How to use it
+## How to use voice typing
 
 | You do | What happens |
 | --- | --- |
@@ -120,7 +125,7 @@ Everything you need is on one page, and every change applies at once.
 
 Advanced options are in `config.toml` in the Dictate folder. See [Configuration](docs/USER_GUIDE.md#configuration).
 
-## Privacy
+## Privacy: offline speech recognition
 
 - Your voice is turned into text **on your PC** by the speech model. Audio is never saved or sent anywhere.
 - AI clean-up and Command Mode run **on your PC** through [Ollama](https://ollama.com).
@@ -137,7 +142,7 @@ Yes, after installation. You can turn off Wi-Fi and keep dictating.
 
 **Which languages does it understand?**
 English and 24 European languages, detected automatically. For Hindi and other Indian languages,
-see [Speech models](docs/USER_GUIDE.md#speech-models).
+see [Speech models](docs/USER_GUIDE.md#speech-models-speech-recognition).
 
 **Why does the installer need 15 GB?**
 The AI model that cleans up your text is several GB, and Ollama and the speech model need space too.
@@ -148,7 +153,7 @@ dictation after starting Dictate is the slowest while the AI loads.
 
 **It typed the text in a popup instead of my app.**
 That happens when no text box has the cursor. The text is already copied: press Ctrl + V.
-More fixes are in [Troubleshooting](docs/USER_GUIDE.md#troubleshooting).
+More fixes are in [Troubleshooting](docs/USER_GUIDE.md#troubleshooting-voice-typing).
 
 **Can I change the shortcut?**
 Yes: Settings > Shortcuts > Change.
@@ -177,3 +182,7 @@ Dictate is built on free, open projects, each under its own license:
 ## License
 
 Dictate is released under the [MIT License](LICENSE).
+
+## Author
+
+Created and maintained by [kirancreed](https://github.com/kirancreed).
