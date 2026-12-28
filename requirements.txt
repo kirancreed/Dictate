@@ -1,0 +1,14 @@
+faster-whisper>=1.1
+onnx-asr[hub]>=0.13
+psutil>=5.9
+sounddevice>=0.4.6
+numpy>=1.24
+pynput>=1.7.6
+pyperclip>=1.8
+uiautomation>=2.0.18 ; sys_platform == "win32"
+pystray>=0.19
+pillow>=10.0
+winrt-runtime ; sys_platform == "win32"
+winrt-Windows.Media.Control ; sys_platform == "win32"
+pycaw ; sys_platform == "win32"
+# Optional second engine, only if you want it:  pip install moonshine-voice

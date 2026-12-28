@@ -1,0 +1,102 @@
+# Copy this file to config.toml (next to README.md) and edit it.
+# Every setting can also be given on the command line, which wins over this file.
+# Example: python -m dictate --hotkey "ctrl+shift" --engine moonshine --model small
+
+# Keys to press together. Names: ctrl, alt, shift, win, space, enter, tab, esc,
+# f1..f12, a..z, 0..9. Join with "+". Two keys is the intended setup.
+hotkey = "ctrl+win"
+
+# "smart":  hold the hotkey while you talk, let go to stop.  OR  double-tap it for hands-free,
+#           then tap once to stop. A single quick tap on its own is ignored. (default)
+# "toggle": press the hotkey once to start, again to stop.
+# "hold":   hold the hotkey while you talk, release to stop.
+mode = "smart"
+
+# Speech engine. Keep "faster-whisper": it runs the speech models listed under "model" below.
+#   "moonshine" - an optional English-only engine. Install it first:  pip install moonshine-voice
+engine = "faster-whisper"
+
+# "auto" detects the language each time you speak (the default). To force one, use its code:
+# "en", "hi", "ta", "te", "fr", ... Moonshine: English only (it ignores "auto").
+language = "auto"
+
+# Speech model. Dictate uses one model; "auto" is the standard one, Balanced.
+# For advanced use you can set another here and restart Dictate (it downloads on first use):
+#   "auto"           - Balanced (parakeet-v3), the same on every PC
+#   "base"           - Fast, ~145 MB, all languages, more mistakes
+#   "parakeet-v3"    - Balanced, ~630 MB, English + 24 European languages, accurate and fast on any
+#                      laptop, punctuation built in (NVIDIA Parakeet v3, free, offline)
+#   "large-v3-turbo" - Most accurate, ~1.6 GB, all languages incl. Hindi; fast with an NVIDIA card,
+#                      slower on the processor alone
+# Only the model in use is downloaded. Moonshine: "small" or "base".
+model = "auto"
+
+# Whisper models only. "auto" uses an NVIDIA graphics card when one is ready, else the processor.
+# "cpu" = always the processor. "cuda" = always the NVIDIA card.
+device = "auto"
+# faster-whisper only. "auto" = "float16" on a GPU, "int8" on the CPU.
+compute_type = "auto"
+
+# Where the text goes:
+#   "auto"  - type at the cursor if a text field has focus, otherwise show the popup
+#   "type"  - always type at the cursor
+#   "popup" - always show the popup
+output = "auto"
+
+# How many seconds the popup stays open.
+popup_seconds = 8
+
+# Also leave the text on the clipboard after typing it (true/false).
+keep_on_clipboard = false
+
+# Microphone:
+#   "auto" - use whatever mic Windows is set to right now, checked every time you start
+#            recording, so switching to a headset or Bluetooth earbuds just works. (default)
+#   or a number or part of a name from `python -m dictate --list-mics`, to always use that one.
+microphone = "auto"
+
+# With "auto": if the Windows mic gives no sound at all (muted, blocked, unplugged),
+# switch to another mic that does hear sound.
+mic_fallback = true
+
+# A quiet short tone plays when recording starts and stops (always on).
+sound = "soft"
+sound_volume = 30          # 0-100
+
+# The small pill on screen while recording (bottom centre, just above the taskbar).
+indicator = true
+indicator_position = "bottom"   # or "top"
+# Smooth edges and a soft shadow on the pill. Set to false if the pill ever looks wrong.
+pill_effects = true
+
+# The icon near the clock (left-click: start/stop; right-click: pause, settings, quit).
+tray = true
+
+# Show the welcome tutorial (hold your shortcut, speak, see it type) the next time Dictate starts.
+welcome = true
+
+# Basic clean-up: removes um/uh, repeated words, fixes capitals and full stops. Instant, no AI.
+cleanup = true
+
+# Pause music and videos while you dictate, and play them again after.
+# Apps that can't be paused are muted for that moment instead.
+pause_media = true
+
+# Long dictations are turned into text in parts while you talk, so the text appears a second
+# or two after you stop. Short ones are written in one pass (most accurate). false = all at the end.
+# If you don't say anything, nothing is typed (no timer: hands-free waits until you close it).
+live_transcribe = true
+
+# An extra shortcut for hands-free mode: press to start, press again to stop. Double-tapping
+# the main shortcut always works too. "" = none. Example: "ctrl+win+space"
+handsfree_hotkey = ""
+
+# Words typed as stars (****). Swear words: true/false. Your own words or names: a list.
+hide_curse_words = true
+hidden_words = []           # e.g. ["project falcon", "Rahul"]
+
+# Folder where downloaded models are kept. Empty = the default cache folder.
+model_dir = ""
+
+# Used by Dictate to update this file after an upgrade. Leave it as it is.
+settings_version = 9

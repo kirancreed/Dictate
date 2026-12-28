@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Your own settings and local data
+config.toml
+*.log
+
+# Windows and editors
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Release builds
+dist/
+*.zip
