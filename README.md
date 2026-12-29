@@ -75,6 +75,13 @@ No graphics card is needed. Python is installed for you if it's missing.
 2. Unzip it to a folder you'll keep, for example `Documents\Dictate`.
 3. Double-click **`install.bat`**. If Windows asks whether to run it, select **More info > Run anyway**.
 
+   Or run it from Command Prompt: open **cmd**, go to the folder and run `install.bat`:
+
+   ```
+   cd %USERPROFILE%\Documents\Dictate
+   install.bat
+   ```
+
 The installer shows each step in one window:
 
 ```
@@ -165,11 +172,6 @@ The full list is in the [User guide](docs/USER_GUIDE.md#emails-punctuation-and-s
 
 **Can I change the shortcut?**
 Yes: Settings > Shortcuts > Change.
-
-## Uninstall
-
-Open **Settings > Apps > Installed apps**, find **Dictate**, and select **Uninstall**. It removes
-Dictate, its settings, shortcuts and models. If the installer added Ollama, that is removed too.
 
 ## Contributing
 
