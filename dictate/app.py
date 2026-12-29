@@ -481,6 +481,7 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
     import tkinter as tk
 
     from dictate.cleanup import apply_own_words, clean_text, hide_words
+    from dictate.numbers import format_numbers
     from dictate.gestures import Gestures
     from dictate.hotkey import HotkeyListener, parse_hotkey
     from dictate.output import paste_text, text_field_focused
@@ -894,6 +895,8 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
                     if not recorder.recording and state["view"] == "writing":
                         view("fade")
                     continue
+                if text:
+                    text = format_numbers(text)   # spoken numbers -> 25, 5:30 PM, ₹500, 9841234567
                 ai_s = 0.0
                 # (The welcome tutorial only shows your words, so it doesn't wait for the AI.)
                 if text and gen == session["gen"] and state["watch"] is None:

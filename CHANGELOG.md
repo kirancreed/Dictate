@@ -3,6 +3,19 @@
 All notable changes to Dictate are listed here.
 This project follows [Semantic Versioning](https://semver.org).
 
+## [1.0.2] - 2026-12-29
+
+### Added
+- Numbers are written the way people write them, on every PC and without the AI:
+  counting with commas (1, 2, 3), phone numbers, OTPs, PINs and IDs as one string (9841234567),
+  money (₹500, $10.50), percent (50%), times (5:30 PM), dates (March 3), years (2026), units (5 kg),
+  ordinals (21st), decimals and versions (3.5, 1.0.1), ranges and simple maths.
+  One to nine stay words in a normal sentence ("two options"), and phrases such as "one of them" are left alone.
+
+### Fixed
+- Repeated digits in a phone number or code ("seven seven eight") were treated as an accidental repeat and one was dropped.
+- The AI clean-up keeps numbers exactly as written, and an AI answer that changes a phone number or code is not used.
+
 ## [1.0.1] - 2026-12-29
 
 ### Fixed
@@ -41,5 +54,6 @@ First public release.
 - Sleep, lock and lid close discard an unfinished dictation safely.
 - One-click installer and uninstaller; listed in Windows Installed apps.
 
+[1.0.2]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.2
 [1.0.1]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.1
 [1.0.0]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.0

@@ -42,6 +42,7 @@ your browser or any other text box.
 | **Push to talk** | Hold **Ctrl + Win**, speak, let go. The text is typed at your cursor. |
 | **Hands-free** | Double-tap the shortcut and speak as long as you like. Tap once to finish. |
 | **AI clean-up** | Fillers, stutters, changes of mind, punctuation, paragraphs and lists, every time. |
+| **Numbers done right** | Phone numbers, money, times, dates, percentages and units are written with digits: 9841234567, ₹500, 5:30 PM. |
 | **Fits the app** | Casual in chat apps, complete sentences in email and documents, untouched in code editors. |
 | **Command Mode** | Change selected text by saying what you want: tone, length, grammar, format or language. |
 | **Smart microphone** | Follows your Windows microphone and switches to a headset as soon as you connect one. |
@@ -68,7 +69,7 @@ No graphics card is needed. Python is installed for you if it's missing.
 
 ## Install
 
-1. Go to [**Releases**](https://github.com/kirancreed/Dictate/releases/latest) and download **`Dictate-1.0.1.zip`**.
+1. Go to [**Releases**](https://github.com/kirancreed/Dictate/releases/latest) and download **`Dictate-1.0.2.zip`**.
 2. Unzip it to a folder you'll keep, for example `Documents\Dictate`.
 3. Double-click **`install.bat`**. If Windows asks whether to run it, select **More info > Run anyway**.
 

@@ -14,7 +14,12 @@ import re
 _FILLERS = r"(?:u+m+|u+h+m*|e+r+m+|e+h+|h+m+|m+h*m+|a+h+)"
 # A filler and the comma after it. "So, um, I think" -> "So, , I think" -> "So, I think" below.
 _FILLER_RE = re.compile(rf"\b{_FILLERS}\b,?", re.IGNORECASE)
-_REPEAT_RE = re.compile(r"\b(\w+)(\s+\1\b)+", re.IGNORECASE)
+# Digits and number words are never "repeats": "seven seven eight", "one two one two" are numbers.
+_NUM = (r"(?:\d+|zero|oh|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
+        r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+        r"hundred|thousand|lakh|crore|million|billion|double|triple)")
+_REPEAT_RE = re.compile(rf"\b(?!{_NUM}\b)(\w+)(\s+\1\b)+", re.IGNORECASE)
+_HAS_NUM = re.compile(rf"\b{_NUM}\b", re.IGNORECASE)
 # The same 2 to 8 words said twice in a row (commas and spaces between them don't matter).
 _PHRASE_REPEAT_RE = re.compile(r"\b((?:[\w']+[\s,]+){1,7}[\w']+)(?:[\s,]+\1\b)+", re.IGNORECASE)
 _SPACE_BEFORE_PUNCT = re.compile(r"\s+([,.!?;:])")
@@ -29,7 +34,7 @@ def clean_text(text: str) -> str:
         return text
     t = " " + text.strip() + " "
     t = _FILLER_RE.sub(" ", t)
-    t = _PHRASE_REPEAT_RE.sub(lambda m: m.group(1), t)
+    t = _PHRASE_REPEAT_RE.sub(lambda m: m.group(0) if _HAS_NUM.search(m.group(1)) else m.group(1), t)
     t = _REPEAT_RE.sub(lambda m: m.group(1), t)
     t = re.sub(r"\s{2,}", " ", t).strip()
     t = _SPACE_BEFORE_PUNCT.sub(r"\1", t)

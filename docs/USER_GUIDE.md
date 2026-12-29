@@ -1,12 +1,13 @@
 # Dictate user guide: voice typing and dictation on Windows
 
-Version 1.0.1
+Version 1.0.2
 
 - [Install](#install)
 - [Your first dictation](#your-first-dictation)
 - [Dictating (voice to text)](#dictating-voice-to-text)
 - [Hands-free mode (continuous dictation)](#hands-free-mode-continuous-dictation)
 - [AI clean-up (local AI, offline)](#ai-clean-up-local-ai-offline)
+- [Numbers](#numbers)
 - [Command Mode (edit text by voice)](#command-mode-edit-text-by-voice)
 - [The pill](#the-pill)
 - [When no text box is selected](#when-no-text-box-is-selected)
@@ -24,7 +25,7 @@ Version 1.0.1
 
 ## Install
 
-1. Download **`Dictate-1.0.1.zip`** from the [Releases page](https://github.com/kirancreed/Dictate/releases/latest).
+1. Download **`Dictate-1.0.2.zip`** from the [Releases page](https://github.com/kirancreed/Dictate/releases/latest).
 2. Unzip it to a folder you'll keep, for example `Documents\Dictate`. Dictate runs from this folder,
    so don't delete it.
 3. Double-click **`install.bat`**. If Windows SmartScreen appears, select **More info > Run anyway**.
@@ -105,6 +106,31 @@ Gemma 4 E4B model. Both are installed by `install.bat`.
 - The first dictation after Dictate starts can take longer while the model loads.
 - If Ollama isn't running, Dictate starts it. If the AI isn't available or takes too long,
   Dictate types your words without AI clean-up, so you never lose what you said.
+
+## Numbers
+
+Say numbers naturally. Dictate writes them the way people write them, even without the AI:
+
+| You say | Dictate types |
+| --- | --- |
+| one two three four five | 1, 2, 3, 4, 5 |
+| my number is nine eight four one two three four five six seven | my number is 9841234567 |
+| the OTP is four five two eight one nine / PIN one two three four | the OTP is 452819 / PIN 1234 |
+| five hundred rupees / ten dollars fifty / one lakh rupees | ₹500 / $10.50 / ₹100,000 |
+| fifty percent | 50% |
+| meet at five thirty pm / at six thirty | meet at 5:30 PM / at 6:30 |
+| march third / on the fifth of june / twenty twenty six | March 3 / on 5 June / 2026 |
+| twenty five students / fifteen hundred | 25 students / 1,500 |
+| ten minutes / two hours | 10 minutes / 2 hours |
+| five kilograms / thirty degrees celsius / eight GB | 5 kg / 30°C / 8 GB |
+| the twenty first floor | the 21st floor |
+| three point five / version one point two | 3.5 / version 1.2 |
+| two plus two equals four | 2 + 2 = 4 |
+
+- One to nine stay words in a normal sentence: "I have two options".
+- Phone numbers, OTPs, PINs and IDs are written as one string, with no commas, spaces or hyphens.
+- Phrases stay as words: "one of them", "no one", "at once", "first of all", "a hundred times better".
+- A number that starts a sentence stays a word: "Twenty people came."
 
 ## Command Mode (edit text by voice)
 
