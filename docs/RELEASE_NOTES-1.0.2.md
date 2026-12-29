@@ -9,7 +9,7 @@ Say numbers naturally and Dictate writes them properly, on every PC and offline:
 | You say | Dictate types |
 | --- | --- |
 | one two three four five | 1, 2, 3, 4, 5 |
-| my number is nine eight four one two three four five six seven | my number is 9841234567 |
+| my number is one two three four five six seven eight nine zero | my number is 1234567890 |
 | the OTP is four five two eight one nine | the OTP is 452819 |
 | five hundred rupees / ten dollars fifty | ₹500 / $10.50 |
 | fifty percent | 50% |

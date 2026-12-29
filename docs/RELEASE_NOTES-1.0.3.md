@@ -6,12 +6,12 @@ Emails, links, punctuation and symbols by voice, and text that fits where the cu
 
 | You say | Dictate types |
 | --- | --- |
-| kiran at gmail dot com | kiran@gmail.com |
-| github dot com slash kirancreed | github.com/kirancreed |
+| name at example dot com | name@example.com |
+| example dot com slash docs | example.com/docs |
 | hello comma how are you question mark | Hello, how are you? |
 | new line / new paragraph | a line break / a blank line |
-| hashtag launch / at the rate kiran | #launch / @kiran |
-| K I R A N / A B one two three | KIRAN / AB123 |
+| hashtag launch / at the rate team | #launch / @team |
+| S A M P L E / A B one two three | SAMPLE / AB123 |
 | the api docs on whatsapp | the API docs on WhatsApp |
 | Tuesday, no wait, Wednesday | Wednesday |
 

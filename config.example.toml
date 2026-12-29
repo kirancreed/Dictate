@@ -93,7 +93,7 @@ handsfree_hotkey = ""
 
 # Words typed as stars (****). Swear words: true/false. Your own words or names: a list.
 hide_curse_words = true
-hidden_words = []           # e.g. ["project falcon", "Rahul"]
+hidden_words = []           # e.g. ["project falcon", "codename"]
 
 # Folder where downloaded models are kept. Empty = the default cache folder.
 model_dir = ""

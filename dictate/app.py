@@ -920,8 +920,8 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
                     # a password box: what you said, with no capital letter or full stop added
                     text = format_spoken(format_numbers(raw.strip()), "code")
                 elif text:
-                    text = format_numbers(text)   # spoken numbers -> 25, 5:30 PM, ₹500, 9841234567
-                    text = format_spoken(text, app_kind)  # emails, links, "comma", "new line", AI, KIRAN ...
+                    text = format_numbers(text)   # spoken numbers -> 25, 5:30 PM, ₹500, 1234567890
+                    text = format_spoken(text, app_kind)  # emails, links, "comma", "new line", AI, SAMPLE ...
                 ai_s = 0.0
                 # (The welcome tutorial only shows your words, so it doesn't wait for the AI.
                 # A password box gets exactly what you said: the AI never sees it.)

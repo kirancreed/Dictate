@@ -6,7 +6,7 @@ just above the taskbar, and follows the app's design (dark mode):
   writing     a narrow pill with three glowing dots while speech becomes text, then it fades out
   nospeech    the waveform goes flat and dims, then the pill fades out (nothing is typed)
   notice      microphone icon with an amber slash, e.g. "No microphone detected"
-  note        the Dictate glyph and a short message, e.g. "Microphone: Rockerz 550"
+  note        the Dictate glyph and a short message, e.g. "Microphone: Headset"
   error       a red mark and a short message
 
 It never takes the keyboard focus. Clicks pass through it, except on the hands-free

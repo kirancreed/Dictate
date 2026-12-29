@@ -94,7 +94,7 @@ def hide_words(text: str, own_words: list[str] | None = None, curse_words: bool 
 
 def apply_own_words(text: str, words: list[str] | None) -> str:
     """Your own words and names, always spelled the way you wrote them: "chat gpt" -> "ChatGPT"
-    when the list has "ChatGPT", "rahul" -> "Rahul". Matches whole words, ignoring capitals,
+    when the list has "ChatGPT", "acme" -> "Acme". Matches whole words, ignoring capitals,
     spaces and hyphens inside the word."""
     if not text or not words:
         return text

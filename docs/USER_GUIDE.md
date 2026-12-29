@@ -115,7 +115,7 @@ Say numbers naturally. Dictate writes them the way people write them, even witho
 | You say | Dictate types |
 | --- | --- |
 | one two three four five | 1, 2, 3, 4, 5 |
-| my number is nine eight four one two three four five six seven | my number is 9841234567 |
+| my number is one two three four five six seven eight nine zero | my number is 1234567890 |
 | the OTP is four five two eight one nine / PIN one two three four | the OTP is 452819 / PIN 1234 |
 | five hundred rupees / ten dollars fifty / one lakh rupees | ₹500 / $10.50 / ₹100,000 |
 | fifty percent | 50% |
@@ -137,17 +137,17 @@ Say numbers naturally. Dictate writes them the way people write them, even witho
 
 | You say | Dictate types |
 | --- | --- |
-| kiran at gmail dot com | kiran@gmail.com |
-| github dot com slash kirancreed | github.com/kirancreed |
+| name at example dot com | name@example.com |
+| example dot com slash docs | example.com/docs |
 | report dot pdf | report.pdf |
 | hello comma how are you question mark | Hello, how are you? |
 | thanks full stop see you tomorrow | Thanks. See you tomorrow. |
 | new line / new paragraph | a line break / a blank line |
 | open bracket optional close bracket | (optional) |
 | he said quote I will be there unquote | He said "I will be there" |
-| hashtag launch / at the rate kiran | #launch / @kiran |
+| hashtag launch / at the rate team | #launch / @team |
 | salt ampersand pepper / and slash or | salt & pepper / and/or |
-| K I R A N / A B one two three | KIRAN / AB123 |
+| S A M P L E / A B one two three | SAMPLE / AB123 |
 | Tuesday, no wait, Wednesday | Wednesday |
 | send it today, scratch that, send it tomorrow | Send it tomorrow. |
 

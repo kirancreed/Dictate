@@ -1,10 +1,10 @@
 """Spoken formatting: what people say out loud, written the way they mean it. Offline, instant, no AI.
 
-* emails and links: "kiran at gmail dot com" -> kiran@gmail.com, "github dot com slash dictate" -> github.com/dictate
+* emails and links: "name at example dot com" -> name@example.com, "example dot com slash docs" -> example.com/docs
 * file names: "report dot pdf" -> report.pdf
 * spoken punctuation: "comma", "full stop", "question mark", "new line", "new paragraph", brackets, quotes
 * symbols: "hashtag launch" -> #launch, "at the rate" -> @, "ampersand" -> &, "slash", "underscore"
-* spelled letters: "K I R A N" -> KIRAN, "A B 123" -> AB123
+* spelled letters: "S A M P L E" -> SAMPLE, "A B 123" -> AB123
 * short forms and names: ai -> AI, pdf -> PDF, iphone -> iPhone, github -> GitHub
 * code: "camel case user name" -> userName, "snake case", "pascal case", "kebab case", "constant case"
 * changes of mind: "Tuesday, no wait, Wednesday" -> "Wednesday", "scratch that" removes what came just before

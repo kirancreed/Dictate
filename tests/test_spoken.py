@@ -25,19 +25,19 @@ def typed(said: str, kind: str = "") -> str:
 C, D = "code", ""
 CASES = [
     # 1. emails and links
-    ("my email is kiran at gmail dot com", D, "My email is kiran@gmail.com."),
-    ("my email is kiran zero two at gmail dot com", D, "My email is kiran02@gmail.com."),
-    ("mail kiran dot kumar at yahoo dot co dot in", D, "Mail kiran.kumar@yahoo.co.in."),
+    ("my email is name at example dot com", D, "My email is name@example.com."),
+    ("my email is name zero two at example dot com", D, "My email is name02@example.com."),
+    ("mail first dot last at example dot co dot in", D, "Mail first.last@example.co.in."),
     ("write to support at the rate dictate dot app", D, "Write to support@dictate.app."),
-    ("email me at kiran at gmail dot com", D, "Email me at kiran@gmail.com."),
-    ("it's kiran underscore creed at outlook dot com", D, "It's kiran_creed@outlook.com."),
-    ("send it to kiran@gmail.com today", D, "Send it to kiran@gmail.com today."),
-    ("Kiran at gmail.com", D, "kiran@gmail.com"),
-    ("go to github dot com slash kirancreed slash dictate", D, "Go to github.com/kirancreed/dictate."),
+    ("email me at name at example dot com", D, "Email me at name@example.com."),
+    ("it's first underscore last at example dot com", D, "It's first_last@example.com."),
+    ("send it to name@example.com today", D, "Send it to name@example.com today."),
+    ("Name at example.com", D, "name@example.com"),
+    ("go to example dot com slash help slash start", D, "Go to example.com/help/start."),
     ("visit www dot google dot com", D, "Visit www.google.com."),
     ("the site is https colon slash slash dictate dot dev", D, "The site is https://dictate.dev."),
     ("our domain is example dot co", D, "Our domain is example.co."),
-    ("check github.com slash kirancreed", D, "Check github.com/kirancreed."),
+    ("check example.com slash docs", D, "Check example.com/docs."),
     ("open report dot pdf and budget underscore final dot xlsx", D, "Open report.pdf and budget_final.xlsx."),
     ("the file is named final dot docx", D, "The file is named final.docx."),
     ("he works at Microsoft dot net team", D, "He works at microsoft.net team."),
@@ -72,7 +72,7 @@ CASES = [
     ("it is open bracket season", D, "It is open bracket season."),
     # 3. symbols
     ("hashtag launch day", D, "#launch day."),
-    ("ping me at the rate kiran", D, "Ping me @kiran."),
+    ("ping me at the rate team", D, "Ping me @team."),
     ("the loan is at the rate of five percent", D, "The loan is at the rate of 5%."),
     ("salt ampersand pepper", D, "Salt & pepper."),
     ("and slash or", D, "And/or."),
@@ -81,11 +81,11 @@ CASES = [
     ("a dash of salt", D, "A dash of salt."),
     ("the dash cam", D, "The dash cam."),
     # 4. spelled letters and codes
-    ("my name is K I R A N", D, "My name is KIRAN."),
-    ("spell it K-I-R-A-N", D, "Spell it KIRAN."),
+    ("my name is S A M P L E", D, "My name is SAMPLE."),
+    ("spell it S-A-M-P-L-E", D, "Spell it SAMPLE."),
     ("the code is A B one two three", D, "The code is AB123."),
     ("my PNR is AB one two three four", D, "My PNR is AB1234."),
-    ("my car number is KA zero one AB one two three four", D, "My car number is KA01 AB1234."),
+    ("my car number is XY zero one AB one two three four", D, "My car number is XY01 AB1234."),
     ("U S A is big", D, "USA is big."),
     ("the letter A is first", D, "The letter A is first."),
     ("grade A students", D, "Grade A students."),
@@ -160,7 +160,7 @@ FIT = [
     ("Also the slides.", "Done. ", "", "", False, "Also the slides.", True),
     ("also the slides.", "Done. ", "", "", False, "Also the slides.", True),
     ("New idea.", "Done.\n", "", "", False, "New idea.", True),
-    ("Rahul and me.", "Meet ", "", "", False, "Rahul and me.", True),        # a name keeps its capital
+    ("Acme and me.", "Meet ", "", "", False, "Acme and me.", True),        # a name keeps its capital
     ("I think so.", "Well, ", "", "", False, "I think so.", True),
     ("Very quickly.", "We need to ", " before Friday.", "", False, "very quickly", False),
     ("Very quickly.", "We need to ", "before Friday.", "", False, "very quickly", True),
@@ -174,12 +174,12 @@ FIT = [
 ]
 
 SANE = [
-    ("Call 9841234567 now.", "Call 98412 34567 now.", False),
-    ("Mail kiran@gmail.com today.", "Mail Kiran at Gmail today.", False),
+    ("Call 1234567890 now.", "Call 12345 67890 now.", False),
+    ("Mail name@example.com today.", "Mail Name at Example today.", False),
     ("See github.com/kirancreed now.", "See GitHub now.", False),
     ("The code is AB1234.", "The code is AB 1234.", False),
     ("Tag #launch today", "Tag launch today", False),
-    ("Mail kiran@gmail.com today um.", "Mail kiran@gmail.com today.", True),
+    ("Mail name@example.com today um.", "Mail name@example.com today.", True),
     ("so um yeah we ship it on monday", "So, we ship it on Monday.", True),
 ]
 

@@ -6,10 +6,10 @@ This project follows [Semantic Versioning](https://semver.org).
 ## [1.0.3] - 2026-12-29
 
 ### Added
-- Emails and links by voice: "kiran at gmail dot com" -> kiran@gmail.com, "github dot com slash dictate" -> github.com/dictate, "report dot pdf" -> report.pdf.
+- Emails and links by voice: "name at example dot com" -> name@example.com, "example dot com slash docs" -> example.com/docs, "report dot pdf" -> report.pdf.
 - Spoken punctuation: comma, full stop, question mark, exclamation mark, colon, semicolon, new line, new paragraph, brackets and quotes.
 - Symbols: hashtag, at the rate (@), ampersand, slash, underscore, hyphen.
-- Spelled letters and codes: "K I R A N" -> KIRAN, "A B one two three" -> AB123.
+- Spelled letters and codes: "S A M P L E" -> SAMPLE, "A B one two three" -> AB123.
 - Short forms and names in the right case: AI, API, PDF, UPI, KYC, iPhone, GitHub, WhatsApp and more.
 - Code editors and terminals: no capital or full stop added, "camel case", "snake case", "pascal case", "kebab case" and "constant case", and spoken symbols such as "equals", "dot" and "dash dash".
 - Changes of mind work without the AI: "Tuesday, no wait, Wednesday" -> Wednesday, and "scratch that" removes the sentence before it.
@@ -27,7 +27,7 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ### Added
 - Numbers are written the way people write them, on every PC and without the AI:
-  counting with commas (1, 2, 3), phone numbers, OTPs, PINs and IDs as one string (9841234567),
+  counting with commas (1, 2, 3), phone numbers, OTPs, PINs and IDs as one string (1234567890),
   money (₹500, $10.50), percent (50%), times (5:30 PM), dates (March 3), years (2026), units (5 kg),
   ordinals (21st), decimals and versions (3.5, 1.0.1), ranges and simple maths.
   One to nine stay words in a normal sentence ("two options"), and phrases such as "one of them" are left alone.

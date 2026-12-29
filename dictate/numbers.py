@@ -5,7 +5,7 @@ This step turns them into their written form before the AI clean-up, on every PC
 the same way every time:
 
 * one to nine in a normal sentence stay words ("I have two options"); 10 and up become digits;
-* counting gets commas ("1, 2, 3, 4, 5"); phone numbers, OTPs, PINs and IDs get none (9841234567);
+* counting gets commas ("1, 2, 3, 4, 5"); phone numbers, OTPs, PINs and IDs get none (1234567890);
 * money (₹500, $10.50), percent (50%), time (5:30 PM), dates (March 3), years (2026), units (5 kg),
   ordinals (21st), decimals and versions (3.5, 1.0.1), ranges and simple maths are written with digits;
 * phrases such as "one of them", "at once", "first of all" and "a hundred times better" stay words.

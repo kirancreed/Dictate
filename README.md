@@ -42,8 +42,8 @@ your browser or any other text box.
 | **Push to talk** | Hold **Ctrl + Win**, speak, let go. The text is typed at your cursor. |
 | **Hands-free** | Double-tap the shortcut and speak as long as you like. Tap once to finish. |
 | **AI clean-up** | Fillers, stutters, changes of mind, punctuation, paragraphs and lists, every time. |
-| **Numbers done right** | Phone numbers, money, times, dates, percentages and units are written with digits: 9841234567, ₹500, 5:30 PM. |
-| **Emails, links and punctuation** | Say "kiran at gmail dot com", "comma", "new line", "hashtag" or "K I R A N" and get kiran@gmail.com, a comma, a line break, # and KIRAN. |
+| **Numbers done right** | Phone numbers, money, times, dates, percentages and units are written with digits: 1234567890, ₹500, 5:30 PM. |
+| **Emails, links and punctuation** | Say "name at example dot com", "comma", "new line", "hashtag" or "S A M P L E" and get name@example.com, a comma, a line break, # and SAMPLE. |
 | **Fits the app** | Casual in chat apps, complete sentences in email and documents, no capitals or full stops added in code editors and terminals. |
 | **Fits the sentence** | No stray capital letter or double space when you dictate into the middle of a sentence. |
 | **Command Mode** | Change selected text by saying what you want: tone, length, grammar, format or language. |
@@ -167,7 +167,7 @@ That happens when no text box has the cursor. The text is already copied: press 
 More fixes are in [Troubleshooting](docs/USER_GUIDE.md#troubleshooting-voice-typing).
 
 **Can I dictate emails, punctuation and symbols?**
-Yes. Say "kiran at gmail dot com", "comma", "question mark", "new paragraph" or "hashtag launch".
+Yes. Say "name at example dot com", "comma", "question mark", "new paragraph" or "hashtag launch".
 The full list is in the [User guide](docs/USER_GUIDE.md#emails-punctuation-and-symbols).
 
 **Can I change the shortcut?**
