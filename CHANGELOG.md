@@ -7,6 +7,8 @@ This project follows [Semantic Versioning](https://semver.org).
 
 ### Fixed
 - The copy popup's "Copied" button showed an empty box instead of a check mark. The check mark is now drawn properly, and the Edit box's button simply says "Copied".
+- Settings switches showed square corners around the knob. The switch is now drawn as one smooth shape.
+- The welcome tutorial's step ticks now use a font that always has the check mark.
 
 ## [1.0.0] - 2026-12-28
 

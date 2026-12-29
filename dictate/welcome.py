@@ -831,7 +831,7 @@ class WelcomeWindow:
             shine = cv.create_line(0, 0, 1, 1, width=4 * s, capstyle="round", fill=BLUE, state="hidden")
             label = self.prog.text(cv.create_text((x0 + seg / 2) * s, 370 * s, text=name, font=kit.f(9),
                                                   anchor="center"), MUTED)
-            tick = self.prog.text(cv.create_text(0, 370 * s, text="✓", font=kit.f(9, semi=True), anchor="e",
+            tick = self.prog.text(cv.create_text(0, 370 * s, text="✓", font=("Segoe UI Symbol", 9, "bold"), anchor="e",
                                                  state="hidden"), GREEN)
             self.segs.append({"x0": x0, "w": seg, "fill": fill, "shine": shine, "label": label, "tick": tick, "v": 0.0})
         self.prog.set(a=0.0)

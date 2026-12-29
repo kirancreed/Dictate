@@ -111,6 +111,29 @@ def circle(n: int, fill: str, behind: str, shadow: bool = False) -> ImageTk.Phot
     return img
 
 
+def switch_image(w: int, h: int, s: float, pos: float, fill: str, border: str, knob: str,
+                 behind: str) -> ImageTk.PhotoImage:
+    """A switch (track with a 1 px border, and a round knob at pos 0..1) as one smooth picture."""
+    key = ("switch", w, h, round(s, 2), round(pos, 2), fill, border, knob, behind)
+    img = _cache.get(key)
+    if img is not None:
+        return img
+    W, H = w * SS, h * SS
+    big = Image.new("RGB", (W, H), rgb(behind))
+    d = ImageDraw.Draw(big)
+    d.rounded_rectangle((0, 0, W - 1, H - 1), radius=H / 2, fill=rgb(border))
+    d.rounded_rectangle((SS, SS, W - 1 - SS, H - 1 - SS), radius=H / 2 - SS, fill=rgb(fill))
+    k = 16 * s * SS                     # knob diameter
+    m = (H - k) / 2                     # same gap above, below and at the ends
+    x = m + (W - 2 * m - k) * pos
+    d.ellipse((x, m, x + k, m + k), fill=rgb(knob))
+    img = ImageTk.PhotoImage(big.resize((w, h), Image.LANCZOS))
+    if len(_cache) > 600:
+        _cache.clear()
+    _cache[key] = img
+    return img
+
+
 def keycap(text: str, s: float, behind: str, big: bool = True, muted: bool = False) -> ImageTk.PhotoImage:
     """A key cap like [Ctrl], drawn as one image (rounded, with a 1 px bottom shadow)."""
     key = ("cap", text, round(s, 2), behind, big, muted)
@@ -325,12 +348,9 @@ class Toggle(tk.Canvas):
         on_mix = self.pos
         fill = mix(C["switch_off"], C["blue_hover"] if self.hover else C["blue"], on_mix)
         border = mix(C["switch_border_hover"] if self.hover else C["switch_border"], fill, on_mix)
-        self._track = rounded(w, h, h / 2, fill, self.behind, border)
-        self.create_image(0, 0, image=self._track, anchor="nw")
-        k = int(16 * s) + 2
-        x = int(2 * s) + int((w - 2 * int(2 * s) - int(16 * s)) * self.pos) - 1
-        self._knob = circle(k, C["text"], fill, shadow=False)
-        self.create_image(x, (h - k) // 2, image=self._knob, anchor="nw")
+        # track and knob are drawn as one picture, so the knob never shows square corners
+        self._img = switch_image(w, h, s, self.pos, fill, border, C["text"], self.behind)
+        self.create_image(0, 0, image=self._img, anchor="nw")
 
     def set(self, value: bool, animate_it: bool = False):
         self.value = bool(value)

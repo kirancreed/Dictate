@@ -1,11 +1,13 @@
 # Dictate 1.0.1
 
-A small fix for the copy popup.
+Small visual fixes.
 
 ## Fixed
 
 - The **Copied** button in the copy popup showed an empty square box instead of a check mark.
   The check mark is now drawn properly.
+- The switches in Settings showed square corners around the knob. They are now smooth.
+- The welcome tutorial's step ticks now always show a check mark.
 
 ## Install or update
 
