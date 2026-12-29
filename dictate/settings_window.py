@@ -953,6 +953,11 @@ class MicTestDialog:
                 return
             self.busy = False
             text = (out.get("text") or "").strip()
+            if text:  # the same words Dictate would type: swear words and your hidden words masked
+                from dictate.cleanup import hide_words
+
+                st = self.sw.ctl.settings
+                text = hide_words(text, st.get("hidden_words"), st.get("hide_curse_words", True))
             if out.get("error"):
                 self.words.configure(text="Words appear here once the speech model has loaded.", fg=C["hint"])
             elif text:

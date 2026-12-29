@@ -457,6 +457,14 @@ def _groups(t: _Text, atoms: list[dict]):
         all_digits = all(_is_single_digit(e) or e[0] in ("oh", "rep") for e in els)
         a0, b1 = grp[0]["a"], grp[-1]["b"]
         code = _code_context(t, a0)
+        if not code and all_digits:
+            # spelled letters just before the digits are an ID: "A B one two three" -> AB123
+            p = t.prev_word(a0)
+            w = t.tok[p] if p is not None else ""
+            if w.isalpha() and w.isupper() and len(w) <= 3 and w not in _NOT_ID_LETTERS and w.lower() not in CODE_WORDS:
+                pp = t.prev_word(p)
+                if w != "A" or (pp is not None and len(t.tok[pp]) == 1 and t.tok[pp].isupper()):
+                    code = True
         nxt = t.words_after(b1, 1)
         if any(e[0] in ("point", "dot", "ord") for e in els):
             continue
@@ -485,8 +493,9 @@ def _groups(t: _Text, atoms: list[dict]):
                     k = a0
                     while True:
                         p = t.prev_word(k)
-                        if p is not None and len(t.tok[p]) == 1 and t.tok[p].isupper() and t.tok[p] not in ("I", "A") \
-                                or (p is not None and t.tok[p] == "A" and letters):
+                        w = t.tok[p] if p is not None else ""
+                        if (w.isalpha() and w.isupper() and len(w) <= 3 and w not in _NOT_ID_LETTERS and w.lower() not in CODE_WORDS
+                                and (len(w) == 1 or not letters)) or (w == "A" and letters):
                             letters = t.tok[p] + letters
                             k = p
                         else:
@@ -514,6 +523,11 @@ def _groups(t: _Text, atoms: list[dict]):
             for a in grp:
                 t.set(a["a"], a["b"], str(a["els"][0][1]))
                 a["done"] = True
+
+
+# Capital letters that are words or common short forms, not the start of an ID
+_NOT_ID_LETTERS = {"I", "A", "OK", "AM", "PM", "TV", "AC", "IT", "HR", "AI", "UK", "US", "USA", "EU", "UN", "CEO",
+                   "CTO", "CFO", "MD", "DR", "MR", "MRS", "MS", "NO", "THE", "AND", "TO", "OF", "IN", "ON", "AT"}
 
 
 def _time_after(t: _Text, b: int) -> str | None:

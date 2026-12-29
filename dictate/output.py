@@ -56,8 +56,108 @@ def text_field_focused() -> bool:
         return False
 
 
+def field_info(chars: int = 40) -> dict:
+    """What Windows says about the text box that has the focus:
+    password (a password box), before / after (up to `chars` characters on each side of the cursor,
+    or None when the app doesn't say)."""
+    info = {"password": False, "before": None, "after": None}
+    if sys.platform != "win32":
+        return info
+    try:
+        import uiautomation as auto
+
+        with auto.UIAutomationInitializerInThread():
+            ctrl = auto.GetFocusedControl()
+            if ctrl is None:
+                return info
+            try:
+                info["password"] = bool(ctrl.IsPassword)
+            except Exception:
+                pass
+            if info["password"]:
+                return info
+            pattern = ctrl.GetPattern(auto.PatternId.TextPattern)
+            if pattern is None:
+                return info
+            sel = pattern.GetSelection() or []
+            if len(sel) != 1:
+                return info
+            caret = sel[0]
+            if caret.GetText(1):  # text is selected (that's Command Mode), not a cursor
+                return info
+            start, end = auto.TextPatternRangeEndpoint.Start, auto.TextPatternRangeEndpoint.End
+            ch = auto.TextUnit.Character
+            b = caret.Clone()
+            b.MoveEndpointByUnit(start, ch, -chars, waitTime=0)
+            a = caret.Clone()
+            a.MoveEndpointByUnit(end, ch, chars, waitTime=0)
+            before, after = b.GetText(chars + 2), a.GetText(chars + 2)
+            info["before"] = before if isinstance(before, str) else None
+            info["after"] = after if isinstance(after, str) else None
+    except Exception as exc:
+        print(f"[focus] couldn't read the text around the cursor ({exc})")
+        info["before"] = info["after"] = None
+    return info
+
+
+def _set_clipboard_private(text: str) -> bool:
+    """Put text on the clipboard without it going into Windows' clipboard history (Win+V) or
+    the cloud clipboard. False if that didn't work (then the normal way is used)."""
+    if sys.platform != "win32":
+        return False
+    import ctypes
+    from ctypes import wintypes
+
+    user32 = ctypes.WinDLL("user32")
+    kernel32 = ctypes.WinDLL("kernel32")
+    user32.OpenClipboard.argtypes = [wintypes.HWND]
+    user32.SetClipboardData.argtypes = [wintypes.UINT, wintypes.HANDLE]
+    user32.SetClipboardData.restype = wintypes.HANDLE
+    user32.RegisterClipboardFormatW.argtypes = [wintypes.LPCWSTR]
+    user32.RegisterClipboardFormatW.restype = wintypes.UINT
+    kernel32.GlobalAlloc.argtypes = [wintypes.UINT, ctypes.c_size_t]
+    kernel32.GlobalAlloc.restype = wintypes.HGLOBAL
+    kernel32.GlobalLock.argtypes = [wintypes.HGLOBAL]
+    kernel32.GlobalLock.restype = ctypes.c_void_p
+    kernel32.GlobalUnlock.argtypes = [wintypes.HGLOBAL]
+    kernel32.GlobalFree.argtypes = [wintypes.HGLOBAL]
+
+    def put(fmt: int, data: bytes) -> bool:
+        h = kernel32.GlobalAlloc(0x0002, max(len(data), 1))  # GMEM_MOVEABLE
+        if not h:
+            return False
+        ptr = kernel32.GlobalLock(h)
+        ctypes.memmove(ptr, data, len(data))
+        kernel32.GlobalUnlock(h)
+        if not user32.SetClipboardData(fmt, h):
+            kernel32.GlobalFree(h)
+            return False
+        return True
+
+    for _ in range(20):
+        if user32.OpenClipboard(None):
+            break
+        time.sleep(0.02)
+    else:
+        return False
+    try:
+        user32.EmptyClipboard()
+        if not put(13, (text + "\0").encode("utf-16-le")):  # CF_UNICODETEXT
+            return False
+        zero = (0).to_bytes(4, "little")
+        for name in ("ExcludeClipboardContentFromMonitorProcessing", "CanIncludeInClipboardHistory",
+                     "CanUploadToCloudClipboard"):
+            fmt = user32.RegisterClipboardFormatW(name)
+            if fmt:
+                put(fmt, zero)
+        return True
+    finally:
+        user32.CloseClipboard()
+
+
 def paste_text(text: str, keep_on_clipboard: bool = False) -> None:
-    """Type the text by pasting it. Pasting is fast and handles any language or symbol."""
+    """Type the text by pasting it. Pasting is fast and handles any language or symbol.
+    Unless you keep it on the clipboard, the text never shows up in Windows' clipboard history."""
     import pyperclip
     from pynput.keyboard import Controller, Key
 
@@ -65,7 +165,14 @@ def paste_text(text: str, keep_on_clipboard: bool = False) -> None:
         previous = pyperclip.paste()
     except Exception:
         previous = None
-    pyperclip.copy(text)
+    private = False
+    if not keep_on_clipboard:
+        try:
+            private = _set_clipboard_private(text)
+        except Exception as exc:
+            print(f"[paste] clipboard: {exc}")
+    if not private:
+        pyperclip.copy(text)
     time.sleep(0.05)
     kb = Controller()
     with kb.pressed(Key.cmd if sys.platform == "darwin" else Key.ctrl):
@@ -74,7 +181,8 @@ def paste_text(text: str, keep_on_clipboard: bool = False) -> None:
     time.sleep(0.3)  # let the target app read the clipboard before we restore it
     if not keep_on_clipboard and previous is not None:
         try:
-            pyperclip.copy(previous)
+            if not _set_clipboard_private(previous):
+                pyperclip.copy(previous)
         except Exception:
             pass
 

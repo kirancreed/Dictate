@@ -18,18 +18,25 @@ _FILLER_RE = re.compile(rf"\b{_FILLERS}\b,?", re.IGNORECASE)
 _NUM = (r"(?:\d+|zero|oh|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
         r"fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
         r"hundred|thousand|lakh|crore|million|billion|double|triple)")
-_REPEAT_RE = re.compile(rf"\b(?!{_NUM}\b)(\w+)(\s+\1\b)+", re.IGNORECASE)
+# Nor are spoken symbols ("slash slash", "dot dot dot"), spelled letters ("A A R O N") or "bye bye".
+_KEEP = r"(?:dot|slash|dash|underscore|hash|star|bye|no|ha|[A-HJ-Z])"
+_REPEAT_RE = re.compile(rf"\b(?!{_NUM}\b|{_KEEP}\b)(\w+)(\s+\1\b)+", re.IGNORECASE)
 _HAS_NUM = re.compile(rf"\b{_NUM}\b", re.IGNORECASE)
 # The same 2 to 8 words said twice in a row (commas and spaces between them don't matter).
 _PHRASE_REPEAT_RE = re.compile(r"\b((?:[\w']+[\s,]+){1,7}[\w']+)(?:[\s,]+\1\b)+", re.IGNORECASE)
 _SPACE_BEFORE_PUNCT = re.compile(r"\s+([,.!?;:])")
-_NO_SPACE_AFTER = re.compile(r"([,!?;]|\.(?=[A-Za-z]{2}))(?=[A-Za-z])")
+# (but not inside web addresses, emails and file names: "github.com", "report.pdf")
+_NO_SPACE_AFTER = re.compile(r"([,!?;]|\.(?=[A-Za-z]{2})(?!(?:com|org|net|in|io|co|ai|dev|app|edu|gov|me|info|"
+                             r"biz|xyz|us|uk|tech|online|site|pdf|docx?|xlsx?|pptx?|csv|txt|md|json|py|js|ts|"
+                             r"html?|png|jpe?g|zip|exe)\b))(?=[A-Za-z])")
 _SENTENCE_START = re.compile(r"(^|[.!?]\s+)([a-z])")
 _LONE_I = re.compile(r"\bi\b(?=(?:'[a-z]+)?\b)")
 _REPEATED_PUNCT = re.compile(r"([,.])(?:\s*\1)+|,\s*\.")
 
 
-def clean_text(text: str) -> str:
+def clean_text(text: str, code: bool = False) -> str:
+    """code: the text goes into a code editor or terminal, so no capital letter at the start
+    and no full stop at the end."""
     if not text:
         return text
     t = " " + text.strip() + " "
@@ -42,6 +49,8 @@ def clean_text(text: str) -> str:
     t = _NO_SPACE_AFTER.sub(r"\1 ", t)
     t = re.sub(r"^[,.;:\s]+", "", t)  # a filler at the very start can leave a stray comma
     t = _LONE_I.sub("I", t)
+    if code:
+        return t
     t = _SENTENCE_START.sub(lambda m: m.group(1) + m.group(2).upper(), t)
     if len(t.split()) >= 3 and re.search(r"[A-Za-z0-9]$", t):
         t += "."

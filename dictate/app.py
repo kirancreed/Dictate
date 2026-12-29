@@ -482,9 +482,10 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
 
     from dictate.cleanup import apply_own_words, clean_text, hide_words
     from dictate.numbers import format_numbers
+    from dictate.spoken import drop_noise, fit_to_context, format_spoken
     from dictate.gestures import Gestures
     from dictate.hotkey import HotkeyListener, parse_hotkey
-    from dictate.output import paste_text, text_field_focused
+    from dictate.output import field_info, paste_text, text_field_focused
     from dictate.recorder import Recorder, resolve_microphone
     from dictate.sounds import Sounds
 
@@ -786,9 +787,10 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
                                                      else "the AI model isn't downloaded (run install.bat again)"))
     threading.Thread(target=check_ai, daemon=True).start()
 
-    def deliver(text: str, replace: bool = False):
+    def deliver(text: str, replace: bool = False, space: bool = True, secret: bool = False):
         """Type the text at the cursor, or show the copy popup. replace: Command Mode's new text
-        goes over the selection (it is still selected), with no space after it."""
+        goes over the selection (it is still selected), with no space after it.
+        space: add a space after the text. secret: a password box (never kept on the clipboard)."""
         if state["watch"] is not None:  # the welcome tutorial shows your words in its own card
             notify("text", text)
             view("fade")
@@ -820,13 +822,28 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
         if target == "auto" or replace:
             target = "type" if replace or text_field_focused() else "popup"
         if target == "type":
-            paste_text(text if replace else text + " ", settings["keep_on_clipboard"])
+            paste_text(text if replace or not space else text + " ", settings["keep_on_clipboard"] and not secret)
             if not recorder.recording:
                 view("fade")
         else:
             if not recorder.recording:
                 view("fade")
             ui(show_text_popup, text)
+
+    def read_field() -> dict:
+        """The text box you are dictating into: a password box? the text around the cursor?"""
+        none = {"password": False, "before": None, "after": None}
+        if state["watch"] is not None or state["sink"] is not None or settings["output"] == "popup" \
+                or theme.window_is_ours_foreground():
+            return none
+        target = state.get("target_hwnd")
+        if target and theme.foreground_window() not in (target, None):
+            return none
+        try:
+            return field_info()
+        except Exception as exc:
+            print(f"[focus] {exc}")
+            return none
 
     def find_selection(app_kind: str, app_exe: str) -> str:
         """Command Mode: the text selected in the app you dictated into, or "" (then you're dictating)."""
@@ -887,25 +904,37 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
                     with engine_lock:
                         text = transcribe(audio)
                 speech_s = time.time() - t0
+                text = raw = drop_noise(text)   # a cough or "mm-hmm" on its own types nothing
                 if settings["cleanup"]:
-                    text = clean_text(text)
+                    text = clean_text(text, code=app_kind == "code")
                 selection = find_selection(app_kind, app_exe) if text and gen == session["gen"] else ""
                 if selection:
                     run_command(selection, text, gen, t0, speech_s)
                     if not recorder.recording and state["view"] == "writing":
                         view("fade")
                     continue
-                if text:
+                field = read_field() if text and gen == session["gen"] else {"password": False, "before": None,
+                                                                                "after": None}
+                secret = field["password"]
+                if text and secret:
+                    # a password box: what you said, with no capital letter or full stop added
+                    text = format_spoken(format_numbers(raw.strip()), "code")
+                elif text:
                     text = format_numbers(text)   # spoken numbers -> 25, 5:30 PM, ₹500, 9841234567
+                    text = format_spoken(text, app_kind)  # emails, links, "comma", "new line", AI, KIRAN ...
                 ai_s = 0.0
-                # (The welcome tutorial only shows your words, so it doesn't wait for the AI.)
-                if text and gen == session["gen"] and state["watch"] is None:
+                # (The welcome tutorial only shows your words, so it doesn't wait for the AI.
+                # A password box gets exactly what you said: the AI never sees it.)
+                if text and gen == session["gen"] and state["watch"] is None and not secret:
                     ai.last_seconds = 0.0
                     text = ai.fix(text, app_kind, settings.get("own_words"))
                     ai_s = ai.last_seconds
-                if text:
+                if text and not secret:
                     text = apply_own_words(text, settings.get("own_words"))
                     text = hide_words(text, settings.get("hidden_words"), settings.get("hide_curse_words", True))
+                space = True
+                if text:
+                    text, space = fit_to_context(text, field["before"], field["after"], app_kind, secret)
                 if gen != session["gen"]:  # the PC slept or locked meanwhile: type nothing
                     print("[text] discarded (the PC slept or locked)")
                     continue
@@ -915,8 +944,9 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
                     if not recorder.recording:
                         view("fade")
                     continue
-                print(f"[text] speech {speech_s:.1f}s, AI {ai_s:.1f}s, {time.time() - t0:.1f}s in all: {text}")
-                deliver(text)
+                shown = "(password box: not shown)" if secret else text
+                print(f"[text] speech {speech_s:.1f}s, AI {ai_s:.1f}s, {time.time() - t0:.1f}s in all: {shown}")
+                deliver(text, space=space, secret=secret)
             except Exception:
                 import traceback
 

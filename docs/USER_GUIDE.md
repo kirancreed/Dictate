@@ -1,6 +1,6 @@
 # Dictate user guide: voice typing and dictation on Windows
 
-Version 1.0.2
+Version 1.0.3
 
 - [Install](#install)
 - [Your first dictation](#your-first-dictation)
@@ -8,6 +8,7 @@ Version 1.0.2
 - [Hands-free mode (continuous dictation)](#hands-free-mode-continuous-dictation)
 - [AI clean-up (local AI, offline)](#ai-clean-up-local-ai-offline)
 - [Numbers](#numbers)
+- [Emails, punctuation and symbols](#emails-punctuation-and-symbols)
 - [Command Mode (edit text by voice)](#command-mode-edit-text-by-voice)
 - [The pill](#the-pill)
 - [When no text box is selected](#when-no-text-box-is-selected)
@@ -25,7 +26,7 @@ Version 1.0.2
 
 ## Install
 
-1. Download **`Dictate-1.0.2.zip`** from the [Releases page](https://github.com/kirancreed/Dictate/releases/latest).
+1. Download **`Dictate-1.0.3.zip`** from the [Releases page](https://github.com/kirancreed/Dictate/releases/latest).
 2. Unzip it to a folder you'll keep, for example `Documents\Dictate`. Dictate runs from this folder,
    so don't delete it.
 3. Double-click **`install.bat`**. If Windows SmartScreen appears, select **More info > Run anyway**.
@@ -131,6 +132,31 @@ Say numbers naturally. Dictate writes them the way people write them, even witho
 - Phone numbers, OTPs, PINs and IDs are written as one string, with no commas, spaces or hyphens.
 - Phrases stay as words: "one of them", "no one", "at once", "first of all", "a hundred times better".
 - A number that starts a sentence stays a word: "Twenty people came."
+
+## Emails, punctuation and symbols
+
+| You say | Dictate types |
+| --- | --- |
+| kiran at gmail dot com | kiran@gmail.com |
+| github dot com slash kirancreed | github.com/kirancreed |
+| report dot pdf | report.pdf |
+| hello comma how are you question mark | Hello, how are you? |
+| thanks full stop see you tomorrow | Thanks. See you tomorrow. |
+| new line / new paragraph | a line break / a blank line |
+| open bracket optional close bracket | (optional) |
+| he said quote I will be there unquote | He said "I will be there" |
+| hashtag launch / at the rate kiran | #launch / @kiran |
+| salt ampersand pepper / and slash or | salt & pepper / and/or |
+| K I R A N / A B one two three | KIRAN / AB123 |
+| Tuesday, no wait, Wednesday | Wednesday |
+| send it today, scratch that, send it tomorrow | Send it tomorrow. |
+
+In code editors and terminals, Dictate adds no capital letter or full stop, and understands
+"camel case user name" (userName), "snake case" (user_name), "pascal case" (UserName),
+"kebab case" (user-name), "constant case" (USER_NAME), "equals", "dot" and "dash dash".
+
+In a password box, Dictate types exactly what you said: the AI never sees it, it isn't kept on the
+clipboard, and it isn't shown in the console.
 
 ## Command Mode (edit text by voice)
 

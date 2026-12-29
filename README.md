@@ -69,7 +69,7 @@ No graphics card is needed. Python is installed for you if it's missing.
 
 ## Install
 
-1. Go to [**Releases**](https://github.com/kirancreed/Dictate/releases/latest) and download **`Dictate-1.0.2.zip`**.
+1. Go to [**Releases**](https://github.com/kirancreed/Dictate/releases/latest) and download **`Dictate-1.0.3.zip`**.
 2. Unzip it to a folder you'll keep, for example `Documents\Dictate`.
 3. Double-click **`install.bat`**. If Windows asks whether to run it, select **More info > Run anyway**.
 

@@ -3,6 +3,26 @@
 All notable changes to Dictate are listed here.
 This project follows [Semantic Versioning](https://semver.org).
 
+## [1.0.3] - 2026-12-29
+
+### Added
+- Emails and links by voice: "kiran at gmail dot com" -> kiran@gmail.com, "github dot com slash dictate" -> github.com/dictate, "report dot pdf" -> report.pdf.
+- Spoken punctuation: comma, full stop, question mark, exclamation mark, colon, semicolon, new line, new paragraph, brackets and quotes.
+- Symbols: hashtag, at the rate (@), ampersand, slash, underscore, hyphen.
+- Spelled letters and codes: "K I R A N" -> KIRAN, "A B one two three" -> AB123.
+- Short forms and names in the right case: AI, API, PDF, UPI, KYC, iPhone, GitHub, WhatsApp and more.
+- Code editors and terminals: no capital or full stop added, "camel case", "snake case", "pascal case", "kebab case" and "constant case", and spoken symbols such as "equals", "dot" and "dash dash".
+- Changes of mind work without the AI: "Tuesday, no wait, Wednesday" -> Wednesday, and "scratch that" removes the sentence before it.
+
+### Changed
+- Text fits where the cursor is: no capital letter in the middle of a sentence, a space before the text when it is needed, and no extra space or full stop before text that follows.
+- Password boxes get exactly what you said: no AI, no capital or full stop, never kept on the clipboard, and the text isn't printed in the console.
+- A lone code (an OTP or PIN) is typed with no full stop or space after it.
+- Dictated text no longer shows up in Windows' clipboard history (Win+V).
+- Long dictations are cleaned up a few hundred words at a time, so nothing is cut off.
+- A cough, a sound or "mm-hmm" on its own types nothing.
+- The microphone test in Settings masks swear words and your hidden words, like everywhere else.
+
 ## [1.0.2] - 2026-12-29
 
 ### Added
@@ -54,6 +74,7 @@ First public release.
 - Sleep, lock and lid close discard an unfinished dictation safely.
 - One-click installer and uninstaller; listed in Windows Installed apps.
 
+[1.0.3]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.3
 [1.0.2]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.2
 [1.0.1]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.1
 [1.0.0]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.0
