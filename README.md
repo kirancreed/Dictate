@@ -43,7 +43,9 @@ your browser or any other text box.
 | **Hands-free** | Double-tap the shortcut and speak as long as you like. Tap once to finish. |
 | **AI clean-up** | Fillers, stutters, changes of mind, punctuation, paragraphs and lists, every time. |
 | **Numbers done right** | Phone numbers, money, times, dates, percentages and units are written with digits: 9841234567, ₹500, 5:30 PM. |
-| **Fits the app** | Casual in chat apps, complete sentences in email and documents, untouched in code editors. |
+| **Emails, links and punctuation** | Say "kiran at gmail dot com", "comma", "new line", "hashtag" or "K I R A N" and get kiran@gmail.com, a comma, a line break, # and KIRAN. |
+| **Fits the app** | Casual in chat apps, complete sentences in email and documents, no capitals or full stops added in code editors and terminals. |
+| **Fits the sentence** | No stray capital letter or double space when you dictate into the middle of a sentence. |
 | **Command Mode** | Change selected text by saying what you want: tone, length, grammar, format or language. |
 | **Smart microphone** | Follows your Windows microphone and switches to a headset as soon as you connect one. |
 | **Media pause** | Music and videos pause while you speak and resume after. |
@@ -131,6 +133,7 @@ Advanced options are in `config.toml` in the Dictate folder. See [Configuration]
 - Your voice is turned into text **on your PC** by the speech model. Audio is never saved or sent anywhere.
 - AI clean-up and Command Mode run **on your PC** through [Ollama](https://ollama.com).
 - Dictate has no account, no analytics and no telemetry. It keeps no log file.
+- Dictated text is kept out of Windows clipboard history. In a password box, the AI never sees what you say and nothing is kept.
 - The internet is used only to download the components and models during installation.
 
 ## FAQ
@@ -155,6 +158,10 @@ dictation after starting Dictate is the slowest while the AI loads.
 **It typed the text in a popup instead of my app.**
 That happens when no text box has the cursor. The text is already copied: press Ctrl + V.
 More fixes are in [Troubleshooting](docs/USER_GUIDE.md#troubleshooting-voice-typing).
+
+**Can I dictate emails, punctuation and symbols?**
+Yes. Say "kiran at gmail dot com", "comma", "question mark", "new paragraph" or "hashtag launch".
+The full list is in the [User guide](docs/USER_GUIDE.md#emails-punctuation-and-symbols).
 
 **Can I change the shortcut?**
 Yes: Settings > Shortcuts > Change.
