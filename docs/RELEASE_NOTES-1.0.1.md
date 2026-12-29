@@ -1,6 +1,6 @@
 # Dictate 1.0.1
 
-Small visual fixes.
+Stability and visual fixes.
 
 ## Fixed
 
@@ -8,6 +8,9 @@ Small visual fixes.
   The check mark is now drawn properly.
 - The switches in Settings showed square corners around the knob. They are now smooth.
 - The welcome tutorial's step ticks now always show a check mark.
+- Dictating on the welcome's last screen (or with Settings in front) could make Dictate stop
+  responding. It now shows the copy popup instead.
+- When run from `dictate.bat`, clicking in the CMD window no longer pauses Dictate.
 
 ## Install or update
 

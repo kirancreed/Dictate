@@ -41,6 +41,27 @@ class _Tee:
 def _setup_log() -> None:
     sys.stdout = _Tee(sys.__stdout__, None)
     sys.stderr = _Tee(sys.__stderr__, None)
+    _no_quick_edit()
+
+
+def _no_quick_edit() -> None:
+    """When Dictate runs in a CMD window (dictate.bat), a click in that window starts selecting
+    text, and Windows then pauses every write to it. Any thread that prints would stop, the
+    windows would stop responding, until a key is pressed. So turn that selecting off."""
+    if sys.platform != "win32" or not _has_console:
+        return
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        kernel32 = ctypes.windll.kernel32
+        handle = kernel32.GetStdHandle(-10)  # STD_INPUT_HANDLE
+        mode = wintypes.DWORD()
+        if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+            ENABLE_QUICK_EDIT_MODE, ENABLE_EXTENDED_FLAGS = 0x0040, 0x0080
+            kernel32.SetConsoleMode(handle, (mode.value & ~ENABLE_QUICK_EDIT_MODE) | ENABLE_EXTENDED_FLAGS)
+    except Exception:
+        pass
 
 
 def _message_box(text: str) -> None:
@@ -772,9 +793,17 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
             view("fade")
             return
         sink = state["sink"]
-        if sink is not None and theme.window_is_ours_foreground():
+        ours = theme.window_is_ours_foreground()
+        if sink is not None and ours:
             ui(sink, text)  # e.g. the "try it" box in the welcome window
             view("fade")
+            return
+        if ours and not replace:
+            # One of Dictate's own windows is in front (the welcome's last screen, Settings):
+            # there's nowhere to type, and Windows' text-box check on our own window could
+            # wait on this program's window thread, so show the copy popup instead.
+            view("fade")
+            ui(show_text_popup, text)
             return
         # Clicking the pill's tick never should take the focus, but if Windows gave it to the
         # pill anyway, hand it back to the app you were dictating into.
@@ -1100,7 +1129,17 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
 
     PowerWatcher(lambda why: control.put("away"), lambda why: control.put("back")).start()
 
+    import faulthandler
+
+    stall_report = _has_console and sys.__stderr__ is not None
+
     def poll():
+        if stall_report:
+            # if the window thread is ever stuck for 8 s, print where each thread is (CMD window only)
+            try:
+                faulthandler.dump_traceback_later(8, exit=False, file=sys.__stderr__)
+            except Exception:
+                pass
         try:
             while True:
                 ui_jobs.get_nowait()()
@@ -1122,6 +1161,8 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
     except KeyboardInterrupt:
         pass
     finally:
+        if stall_report:
+            faulthandler.cancel_dump_traceback_later()
         listener.stop()
         media.shutdown()
         if tray is not None:
