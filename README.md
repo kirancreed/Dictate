@@ -2,7 +2,7 @@
   <img src="docs/images/logo.png" width="96" alt="Dictate logo">
 </p>
 
-<h1 align="center">Dictate: free offline voice typing for Windows</h1>
+<h1 align="center">Dictate: free offline voice typing</h1>
 
 <p align="center">
   <b>AI dictation and speech to text that runs entirely on your PC.</b><br>
