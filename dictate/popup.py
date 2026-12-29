@@ -1,7 +1,7 @@
 """The copy popup, shown when no text box was selected: the text is already on the clipboard.
 
   ┌───────────────────────────────────────────────┐
-  │ [glyph] (✓) Copied to clipboard     Paused  ✕ │
+  │ [glyph] (tick) Copied to clipboard     Paused  ✕ │
   │ Let's move the design review to 2:30 PM…      │   (up to 4 lines, then fades)
   │ [Copy again] [Edit]             Ctrl+V to paste│
   └▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔ (closes in 8 s) ─────┘
@@ -56,7 +56,7 @@ class ToastRenderer:
         footer_top = body_top + n * LINE + 10
         height = footer_top + 28 + 15
         f_btn = theme.pil_font(12 * s, "semibold")
-        b1w = f_btn.getlength("Copied ✓") / s + 22
+        b1w = (f_btn.getlength("Copied") + 15 * s) / s + 22   # "Copied" plus a drawn check
         b1w = max(b1w, f_btn.getlength("Copy again") / s + 22)
         b2w = f_btn.getlength("Edit") / s + 22
         return {
@@ -133,13 +133,24 @@ class ToastRenderer:
 
         # buttons
         f_btn = theme.pil_font(12 * k, "semibold")
-        for key, label in (("copy", "Copied ✓" if copied_flash else "Copy again"), ("edit", "Edit")):
+        for key, label in (("copy", "Copied" if copied_flash else "Copy again"), ("edit", "Edit")):
             x0, y0, x1, y1 = [v * k for v in lay[key]]
             hov = hover == key
             d.rounded_rectangle((x0, y0, x1, y1), radius=7 * k, fill=a(0.10 if hov else 0.05),
                                 outline=a(0.18 if hov else 0.10), width=max(1, int(k)))
-            col = green + (255,) if (key == "copy" and copied_flash) else a(1.0 if hov else 0.88)
-            d.text(((x0 + x1) / 2, (y0 + y1) / 2), label, font=f_btn, fill=col, anchor="mm")
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            if key == "copy" and copied_flash:
+                # "Copied" and a check mark drawn as lines (the UI font has no check character)
+                col = green + (255,)
+                tw, cw = f_btn.getlength(label), 15 * k
+                tx = cx - (tw + cw) / 2
+                d.text((tx, cy), label, font=f_btn, fill=col, anchor="lm")
+                mx = tx + tw + 6 * k
+                d.line(((mx, cy + 0.3 * k), (mx + 2.6 * k, cy + 2.9 * k), (mx + 8 * k, cy - 2.8 * k)),
+                       fill=col, width=max(1, int(1.6 * k)), joint="curve")
+            else:
+                col = a(1.0 if hov else 0.88)
+                d.text((cx, cy), label, font=f_btn, fill=col, anchor="mm")
 
         # "Ctrl+V to paste" hint, secondary text at ~60 %
         fy = (lay["footer_top"] + 14) * k
@@ -362,7 +373,7 @@ class Toast:
     def _edit_copy(self):
         self.text = self.edit_box.get("1.0", "end-1c").strip()
         self._copy()
-        self.edit_copy_btn.set_text("Copied ✓")
+        self.edit_copy_btn.set_text("Copied")
         self.root.after(700, self.hide)
 
     def _edit_cancel(self):

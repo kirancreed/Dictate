@@ -3,6 +3,11 @@
 All notable changes to Dictate are listed here.
 This project follows [Semantic Versioning](https://semver.org).
 
+## [1.0.1] - 2026-12-29
+
+### Fixed
+- The copy popup's "Copied" button showed an empty box instead of a check mark. The check mark is now drawn properly, and the Edit box's button simply says "Copied".
+
 ## [1.0.0] - 2026-12-28
 
 First public release.
@@ -31,4 +36,5 @@ First public release.
 - Sleep, lock and lid close discard an unfinished dictation safely.
 - One-click installer and uninstaller; listed in Windows Installed apps.
 
+[1.0.1]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.1
 [1.0.0]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.0
