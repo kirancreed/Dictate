@@ -10,6 +10,16 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/kirancreed/Dictate/stargazers"><img src="https://img.shields.io/github/stars/kirancreed/Dictate?style=social" alt="Stars"></a>
+  <a href="https://github.com/kirancreed/Dictate/forks"><img src="https://img.shields.io/github/forks/kirancreed/Dictate?style=social" alt="Forks"></a>
+  <a href="https://github.com/kirancreed/Dictate/watchers"><img src="https://img.shields.io/github/watchers/kirancreed/Dictate?style=social" alt="Watchers"></a>
+  <a href="https://github.com/kirancreed/Dictate/releases"><img src="https://img.shields.io/github/downloads/kirancreed/Dictate/total?label=downloads&color=0a7bbb" alt="Downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/kirancreed/Dictate?color=d4a017" alt="License: MIT"></a>
+  <a href="https://github.com/kirancreed/Dictate/commits/main"><img src="https://img.shields.io/github/last-commit/kirancreed/Dictate?color=4c9a2a" alt="Last commit"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4" alt="Windows 10 and 11">
+</p>
+
+<p align="center">
   <a href="https://github.com/kirancreed/Dictate/releases/latest">Download</a> ·
   <a href="docs/USER_GUIDE.md">User guide</a> ·
   <a href="#faq">FAQ</a> ·
