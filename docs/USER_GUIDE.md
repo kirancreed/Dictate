@@ -1,6 +1,6 @@
 # Dictate user guide: voice typing and dictation on Windows
 
-Version 1.0.3
+Version 1.0.4
 
 - [Install](#install)
 - [Your first dictation](#your-first-dictation)
@@ -26,7 +26,7 @@ Version 1.0.3
 
 ## Install
 
-1. Download **`Dictate-1.0.3.zip`** from the [Releases page](https://github.com/kirancreed/Dictate/releases/latest).
+1. Download **`Dictate-1.0.4.zip`** from the [Releases page](https://github.com/kirancreed/Dictate/releases/latest).
 2. Unzip it to a folder you'll keep, for example `Documents\Dictate`. Dictate runs from this folder,
    so don't delete it.
 3. Double-click **`install.bat`**. If Windows SmartScreen appears, select **More info > Run anyway**.

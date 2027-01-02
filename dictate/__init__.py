@@ -1,7 +1,7 @@
 """Free, offline, hotkey voice dictation."""
 import os as _os
 
-__version__ = "1.0.3"
+__version__ = "1.0.4"
 
 # Keep the model downloader quiet: no "set a HF_TOKEN" or symlink warnings in the console.
 # Dictate downloads public models without an account, which is fine (just a lower rate limit).

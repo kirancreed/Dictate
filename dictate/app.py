@@ -787,7 +787,7 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
                                                      else "the AI model isn't downloaded (run install.bat again)"))
     threading.Thread(target=check_ai, daemon=True).start()
 
-    def deliver(text: str, replace: bool = False, space: bool = True, secret: bool = False):
+    def deliver(text: str, replace: bool = False, space: bool = True, secret: bool = False, exe: str = ""):
         """Type the text at the cursor, or show the copy popup. replace: Command Mode's new text
         goes over the selection (it is still selected), with no space after it.
         space: add a space after the text. secret: a password box (never kept on the clipboard)."""
@@ -820,7 +820,11 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
             time.sleep(0.05)
         target = settings["output"]
         if target == "auto" or replace:
-            target = "type" if replace or text_field_focused() else "popup"
+            from dictate.appkind import always_typable
+
+            # Terminals and code editors (CMD, Cursor, VS Code...) often don't tell Windows where the
+            # cursor is, but they always take typing.
+            target = "type" if replace or always_typable(exe) or text_field_focused() else "popup"
         if target == "type":
             paste_text(text if replace or not space else text + " ", settings["keep_on_clipboard"] and not secret)
             if not recorder.recording:
@@ -830,9 +834,13 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
                 view("fade")
             ui(show_text_popup, text)
 
-    def read_field() -> dict:
+    def read_field(app_exe: str = "") -> dict:
         """The text box you are dictating into: a password box? the text around the cursor?"""
         none = {"password": False, "before": None, "after": None}
+        from dictate.appkind import is_terminal
+
+        if is_terminal(app_exe):
+            return none  # a terminal's screen text isn't a sentence to fit into
         if state["watch"] is not None or state["sink"] is not None or settings["output"] == "popup" \
                 or theme.window_is_ours_foreground():
             return none
@@ -859,7 +867,11 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
             time.sleep(0.08)
         if target and theme.foreground_window() not in (target, None):
             return ""
-        if not text_field_focused():
+        from dictate.appkind import always_typable, is_terminal
+
+        if is_terminal(app_exe):
+            return ""  # no Command Mode in a terminal: what you say is typed as a command
+        if not always_typable(app_exe) and not text_field_focused():
             return ""
         try:
             from dictate.output import selected_text
@@ -913,7 +925,7 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
                     if not recorder.recording and state["view"] == "writing":
                         view("fade")
                     continue
-                field = read_field() if text and gen == session["gen"] else {"password": False, "before": None,
+                field = read_field(app_exe) if text and gen == session["gen"] else {"password": False, "before": None,
                                                                                 "after": None}
                 secret = field["password"]
                 if text and secret:
@@ -934,6 +946,10 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
                     text = hide_words(text, settings.get("hidden_words"), settings.get("hide_curse_words", True))
                 space = True
                 if text:
+                    from dictate.appkind import is_terminal
+
+                    if is_terminal(app_exe):  # a line break would run the command before you check it
+                        text = " ".join(t.strip() for t in text.splitlines() if t.strip())
                     text, space = fit_to_context(text, field["before"], field["after"], app_kind, secret)
                 if gen != session["gen"]:  # the PC slept or locked meanwhile: type nothing
                     print("[text] discarded (the PC slept or locked)")
@@ -946,7 +962,7 @@ def run(settings: dict, make_transcriber, cfg_path, open_settings: bool = False)
                     continue
                 shown = "(password box: not shown)" if secret else text
                 print(f"[text] speech {speech_s:.1f}s, AI {ai_s:.1f}s, {time.time() - t0:.1f}s in all: {shown}")
-                deliver(text, space=space, secret=secret)
+                deliver(text, space=space, secret=secret, exe=app_exe)
             except Exception:
                 import traceback
 

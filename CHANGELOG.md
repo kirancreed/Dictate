@@ -3,6 +3,16 @@
 All notable changes to Dictate are listed here.
 This project follows [Semantic Versioning](https://semver.org).
 
+## [1.0.4] - 2027-01-02
+
+### Fixed
+- Dictating into Command Prompt, PowerShell, Windows Terminal and code editors such as VS Code, Cursor and
+  Antigravity showed the copy popup instead of typing. These apps don't always tell Windows where the
+  cursor is, so Dictate now types into them directly. The same goes for Word, Outlook, Teams and other
+  known desktop apps.
+- In a terminal, "new line" no longer runs the command before you check it, and Command Mode is off
+  (what you say is typed as a command).
+
 ## [1.0.3] - 2026-12-29
 
 ### Added
@@ -74,6 +84,7 @@ First public release.
 - Sleep, lock and lid close discard an unfinished dictation safely.
 - One-click installer and uninstaller; listed in Windows Installed apps.
 
+[1.0.4]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.4
 [1.0.3]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.3
 [1.0.2]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.2
 [1.0.1]: https://github.com/kirancreed/Dictate/releases/tag/v1.0.1

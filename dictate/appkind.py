@@ -9,8 +9,15 @@ CHAT = {"whatsapp", "telegram", "discord", "slack", "signal", "ms-teams", "teams
 EMAIL = {"outlook", "olk", "thunderbird", "hxoutlook", "mailspring", "em client", "mailbird"}
 DOCUMENT = {"winword", "wordpad", "soffice", "swriter", "onenote", "notion", "obsidian", "evernote",
             "powerpnt", "notepad", "excel", "acrobat", "googledocs"}
-CODE = {"code", "cursor", "windsurf", "devenv", "pycharm64", "idea64", "webstorm64", "sublime_text",
-        "notepad++", "windowsterminal", "cmd", "powershell", "pwsh", "conhost", "wt", "mintty", "zed"}
+# Command prompts and terminals. Windows can't tell whether they have a text box, but they always take typing.
+TERMINALS = {"windowsterminal", "openconsole", "cmd", "powershell", "pwsh", "powershell_ise", "conhost", "wt",
+             "mintty", "git-bash", "bash", "wsl", "ubuntu", "alacritty", "wezterm-gui", "wezterm", "tabby",
+             "hyper", "warp", "terminus", "kitty", "putty", "mobaxterm"}
+# Code editors. Most are built on Chromium/Electron, which often doesn't tell Windows where the cursor is.
+CODE = {"code", "code - insiders", "cursor", "windsurf", "antigravity", "kiro", "trae", "void", "vscodium",
+        "codium", "positron", "devenv", "pycharm64", "idea64", "webstorm64", "clion64", "goland64", "rider64",
+        "phpstorm64", "rubymine64", "datagrip64", "studio64", "fleet", "sublime_text", "notepad++", "zed",
+        "atom", "brackets", "eclipse", "netbeans64", "spyder", "rstudio"} | TERMINALS
 BROWSERS = {"chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "arc", "browser"}
 
 # Websites in a browser, recognised by the tab title.
@@ -18,6 +25,25 @@ WEB = [("chat", ("whatsapp", "telegram", "discord", "slack", "messenger", "micro
        ("email", ("gmail", "outlook", "yahoo mail", "proton mail", "inbox")),
        ("document", ("google docs", "word online", "microsoft word", "notion", "confluence")),
        ("code", ("github", "codepen", "replit", "colab"))]
+
+
+def _name(exe: str) -> str:
+    return (exe or "").lower().rsplit("\\", 1)[-1].removesuffix(".exe")
+
+
+def is_terminal(exe: str) -> bool:
+    """A command prompt or terminal (typing goes to the command line)."""
+    return _name(exe) in TERMINALS
+
+
+def always_typable(exe: str) -> bool:
+    """A desktop app (not a browser) that always has somewhere to type: chat, email, documents, code
+    editors and terminals. Windows often can't tell whether these have a text box with the cursor in
+    it (terminals and apps built on Chromium/Electron), so Dictate types there without asking."""
+    name = _name(exe)
+    if not name or name in BROWSERS or name in ("excel", "explorer"):
+        return False
+    return name in CODE or name in CHAT or name in EMAIL or name in DOCUMENT
 
 
 def kind_of(exe: str, title: str = "") -> str:
